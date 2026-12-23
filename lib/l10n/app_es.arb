@@ -1,0 +1,98 @@
+{
+  "@@locale": "es",
+  "appName": "Jornia",
+  "loginTitle": "Accede a tu cuenta",
+  "loginSubtitle": "Ficha, pide ausencias y consulta tus documentos.",
+  "email": "Correo electrónico",
+  "password": "Contraseña",
+  "signIn": "Entrar",
+  "forgotPassword": "¿Olvidaste tu contraseña?",
+  "forgotPasswordHelp": "Escribe tu correo arriba y pulsa de nuevo para recibir el enlace.",
+  "sessionExpired": "Tu sesión ha caducado. Vuelve a entrar.",
+  "requiredField": "Este campo es obligatorio.",
+  "twoFactorTitle": "Verificación en dos pasos",
+  "code": "Código de 6 dígitos",
+  "verify": "Verificar",
+  "resendCode": "Reenviar el código",
+  "useOtherAccount": "Usar otra cuenta",
+  "testCodeHint": "Código de prueba: {code}",
+  "@testCodeHint": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "hello": "Hola, {name}",
+  "@hello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "logout": "Cerrar sesión",
+  "logoutConfirm": "¿Cerrar la sesión en este móvil?",
+  "cancel": "Cancelar",
+  "retry": "Reintentar",
+  "clockOff": "Sin fichar hoy",
+  "clockWorking": "Trabajando desde las {time}",
+  "@clockWorking": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "clockBreak": "En pausa desde las {time}",
+  "@clockBreak": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "clockDone": "Jornada terminada a las {time}",
+  "@clockDone": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "clockStale": "Tienes una entrada abierta desde hace demasiado tiempo. Habla con RRHH.",
+  "clockIn": "Fichar entrada",
+  "resume": "Volver de la pausa",
+  "pause": "Pausa",
+  "clockOut": "Terminar jornada",
+  "clockOutConfirm": "¿Terminar la jornada de hoy?",
+  "today": "Hoy",
+  "thisWeek": "Esta semana",
+  "vacation": "Vacaciones",
+  "vacationAvailable": "{days} días disponibles",
+  "@vacationAvailable": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "noEmployeeRecord": "Tu usuario no tiene ficha de empleado en esta empresa, así que no puedes fichar.",
+  "pendingTitle": "Por decidir",
+  "pendingLeaves": "Ausencias por aprobar",
+  "pendingTimeDays": "Fichajes por aprobar",
+  "pendingMaterial": "Solicitudes de material",
+  "hoursMinutes": "{hours} h {minutes} min",
+  "@hoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "appDisabledTitle": "Acceso desde la app no habilitado",
+  "appDisabled": "Tu empresa no tiene habilitado el acceso desde la app. Puedes seguir entrando desde la web; si necesitas usar la app, habla con tu empresa."
+}
