@@ -61,7 +61,7 @@ class _HomeContent extends ConsumerWidget {
         if (mine == null)
           Card(child: Padding(padding: const EdgeInsets.all(16), child: Text(t.noEmployeeRecord)))
         else ...[
-          ClockCard(clock: mine['clock'] as Map<String, dynamic>),
+          ClockCard(clock: mine['clock'] as Map<String, dynamic>, workplace: mine['workplace'] as Map<String, dynamic>?),
           const SizedBox(height: 12),
           Row(children: [
             Expanded(child: StatTile(label: t.today, value: fmtDuration(context, mine['today_minutes'] as int?))),

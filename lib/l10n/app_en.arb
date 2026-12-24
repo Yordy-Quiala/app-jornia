@@ -217,5 +217,14 @@
   "usedOfTotal": "{used} of {total} {unit}",
   "vacationUsedOf": "{used} of {total} days used · {pending} pending approval",
   "filterEveryone": "All",
-  "vacationBalanceOf": "Vacation balance {year}"
+  "vacationBalanceOf": "Vacation balance {year}",
+  "locationTitle": "Location",
+  "locationServiceDisabled": "Location is turned off on this phone.",
+  "locationDenied": "Jornia does not have permission to use your location.",
+  "locationUnavailable": "Your location could not be determined.",
+  "locationClockAnyway": "Your company requires clocking in at the workplace. If you clock without your location, the entry will be marked as outside the workplace.",
+  "locationClockAnywayButton": "Clock anyway",
+  "locationOpenSettings": "Open settings",
+  "locationRequired": "Your location will be sent when you clock.",
+  "locationRequiredAt": "Your location will be sent when you clock ({name})."
 }

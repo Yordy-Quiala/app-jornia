@@ -722,4 +722,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String vacationBalanceOf(String year) {
     return 'Vacation balance $year';
   }
+
+  @override
+  String get locationTitle => 'Location';
+
+  @override
+  String get locationServiceDisabled => 'Location is turned off on this phone.';
+
+  @override
+  String get locationDenied =>
+      'Jornia does not have permission to use your location.';
+
+  @override
+  String get locationUnavailable => 'Your location could not be determined.';
+
+  @override
+  String get locationClockAnyway =>
+      'Your company requires clocking in at the workplace. If you clock without your location, the entry will be marked as outside the workplace.';
+
+  @override
+  String get locationClockAnywayButton => 'Clock anyway';
+
+  @override
+  String get locationOpenSettings => 'Open settings';
+
+  @override
+  String get locationRequired => 'Your location will be sent when you clock.';
+
+  @override
+  String locationRequiredAt(String name) {
+    return 'Your location will be sent when you clock ($name).';
+  }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api_client.dart';
+import '../../core/location.dart';
 import '../../core/providers.dart';
 import '../../core/theme.dart';
 import '../../core/ui.dart';
@@ -10,12 +11,18 @@ import '../home/home_screen.dart';
 import 'time_screen.dart';
 
 /// Estado del fichaje y botones de entrada, pausa, vuelta y salida.
-/// La hora la pone siempre el servidor.
+/// La hora la pone siempre el servidor. Si la empresa exige fichar en el
+/// centro de trabajo, se envía la ubicación del móvil con cada acción.
 class ClockCard extends ConsumerStatefulWidget {
-  const ClockCard({super.key, required this.clock});
+  const ClockCard({super.key, required this.clock, this.workplace});
 
   /// ClockState de la API.
   final Map<String, dynamic> clock;
+
+  /// Centro de trabajo de la API (`location_required`, `name`, `radius_m`…).
+  final Map<String, dynamic>? workplace;
+
+  bool get locationRequired => workplace?['location_required'] == true;
 
   @override
   ConsumerState<ClockCard> createState() => _ClockCardState();
@@ -30,7 +37,15 @@ class _ClockCardState extends ConsumerState<ClockCard> {
 
     setState(() => _busy = true);
     try {
-      final response = await ref.read(apiProvider).post('/time/$action');
+      Map<String, dynamic>? body;
+      if (widget.locationRequired) {
+        final location = await currentLocation();
+        if (!mounted) return;
+        if (!location.ok && !await _continueWithoutLocation(location.failure!)) return;
+        body = location.toJson();
+      }
+
+      final response = await ref.read(apiProvider).post('/time/$action', body);
       if (mounted) showActionResult(context, response);
     } on ApiException catch (e) {
       if (mounted) showSnack(context, e.message, error: true);
@@ -39,6 +54,32 @@ class _ClockCardState extends ConsumerState<ClockCard> {
       ref.invalidate(timeProvider);
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// No hay ubicación: explica el motivo y deja abrir los ajustes o fichar
+  /// igualmente (el fichaje quedará marcado como fuera del centro).
+  Future<bool> _continueWithoutLocation(LocationFailure failure) async {
+    final t = AppLocalizations.of(context);
+    final reason = switch (failure) {
+      LocationFailure.serviceDisabled => t.locationServiceDisabled,
+      LocationFailure.denied || LocationFailure.deniedForever => t.locationDenied,
+      LocationFailure.unavailable => t.locationUnavailable,
+    };
+    final choice = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(t.locationTitle),
+        content: Text('$reason\n\n${t.locationClockAnyway}'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(t.cancel)),
+          if (failure != LocationFailure.unavailable)
+            TextButton(onPressed: () => Navigator.pop(context, 'settings'), child: Text(t.locationOpenSettings)),
+          FilledButton(onPressed: () => Navigator.pop(context, 'clock'), child: Text(t.locationClockAnywayButton)),
+        ],
+      ),
+    );
+    if (choice == 'settings') await openLocationSettings(failure);
+    return choice == 'clock';
   }
 
   @override
@@ -70,6 +111,21 @@ class _ClockCardState extends ConsumerState<ClockCard> {
             Expanded(child: Text(label, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600))),
             if (_busy) const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
           ]),
+          if (widget.locationRequired && state != 'done') ...[
+            const SizedBox(height: 10),
+            Row(children: [
+              const Icon(Icons.place_outlined, size: 16, color: Colors.blueGrey),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  (widget.workplace?['name'] as String?)?.isNotEmpty == true
+                      ? t.locationRequiredAt(widget.workplace!['name'] as String)
+                      : t.locationRequired,
+                  style: const TextStyle(fontSize: 13, color: Colors.blueGrey),
+                ),
+              ),
+            ]),
+          ],
           if (clock['can_clock_in'] == true || clock['can_pause'] == true || clock['can_clock_out'] == true) const SizedBox(height: 16),
           if (clock['can_clock_in'] == true)
             FilledButton.icon(

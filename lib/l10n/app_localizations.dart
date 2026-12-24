@@ -1405,6 +1405,60 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Saldo de vacaciones {year}'**
   String vacationBalanceOf(String year);
+
+  /// No description provided for @locationTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ubicación'**
+  String get locationTitle;
+
+  /// No description provided for @locationServiceDisabled.
+  ///
+  /// In es, this message translates to:
+  /// **'La ubicación del móvil está desactivada.'**
+  String get locationServiceDisabled;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In es, this message translates to:
+  /// **'Jornia no tiene permiso para usar tu ubicación.'**
+  String get locationDenied;
+
+  /// No description provided for @locationUnavailable.
+  ///
+  /// In es, this message translates to:
+  /// **'No se ha podido obtener tu ubicación.'**
+  String get locationUnavailable;
+
+  /// No description provided for @locationClockAnyway.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu empresa pide fichar en el centro de trabajo. Si fichas sin ubicación, el fichaje quedará marcado como fuera del centro.'**
+  String get locationClockAnyway;
+
+  /// No description provided for @locationClockAnywayButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Fichar igualmente'**
+  String get locationClockAnywayButton;
+
+  /// No description provided for @locationOpenSettings.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir ajustes'**
+  String get locationOpenSettings;
+
+  /// No description provided for @locationRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Se enviará tu ubicación al fichar.'**
+  String get locationRequired;
+
+  /// No description provided for @locationRequiredAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Se enviará tu ubicación al fichar ({name}).'**
+  String locationRequiredAt(String name);
 }
 
 class _AppLocalizationsDelegate

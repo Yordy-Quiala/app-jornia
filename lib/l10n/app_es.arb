@@ -416,5 +416,21 @@
         "type": "String"
       }
     }
+  },
+  "locationTitle": "Ubicación",
+  "locationServiceDisabled": "La ubicación del móvil está desactivada.",
+  "locationDenied": "Jornia no tiene permiso para usar tu ubicación.",
+  "locationUnavailable": "No se ha podido obtener tu ubicación.",
+  "locationClockAnyway": "Tu empresa pide fichar en el centro de trabajo. Si fichas sin ubicación, el fichaje quedará marcado como fuera del centro.",
+  "locationClockAnywayButton": "Fichar igualmente",
+  "locationOpenSettings": "Abrir ajustes",
+  "locationRequired": "Se enviará tu ubicación al fichar.",
+  "locationRequiredAt": "Se enviará tu ubicación al fichar ({name}).",
+  "@locationRequiredAt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -33,7 +33,7 @@ class TimeScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           physics: const AlwaysScrollableScrollPhysics(),
           children: [
-            ClockCard(clock: data['clock'] as Map<String, dynamic>),
+            ClockCard(clock: data['clock'] as Map<String, dynamic>, workplace: data['workplace'] as Map<String, dynamic>?),
             const SizedBox(height: 12),
             Row(children: [
               Expanded(child: StatTile(label: t.thisWeek, value: fmtDuration(context, week['worked_minutes'] as int?))),

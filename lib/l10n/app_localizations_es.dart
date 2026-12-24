@@ -721,4 +721,36 @@ class AppLocalizationsEs extends AppLocalizations {
   String vacationBalanceOf(String year) {
     return 'Saldo de vacaciones $year';
   }
+
+  @override
+  String get locationTitle => 'Ubicación';
+
+  @override
+  String get locationServiceDisabled =>
+      'La ubicación del móvil está desactivada.';
+
+  @override
+  String get locationDenied =>
+      'Jornia no tiene permiso para usar tu ubicación.';
+
+  @override
+  String get locationUnavailable => 'No se ha podido obtener tu ubicación.';
+
+  @override
+  String get locationClockAnyway =>
+      'Tu empresa pide fichar en el centro de trabajo. Si fichas sin ubicación, el fichaje quedará marcado como fuera del centro.';
+
+  @override
+  String get locationClockAnywayButton => 'Fichar igualmente';
+
+  @override
+  String get locationOpenSettings => 'Abrir ajustes';
+
+  @override
+  String get locationRequired => 'Se enviará tu ubicación al fichar.';
+
+  @override
+  String locationRequiredAt(String name) {
+    return 'Se enviará tu ubicación al fichar ($name).';
+  }
 }

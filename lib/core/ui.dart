@@ -10,17 +10,25 @@ import 'theme.dart';
 // Avisos y diálogos
 // ---------------------------------------------------------------------------
 
-void showSnack(BuildContext context, String text, {bool error = false}) {
+void showSnack(BuildContext context, String text, {bool error = false, bool warning = false}) {
   if (!context.mounted || text.trim().isEmpty) return;
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(text), backgroundColor: error ? JorniaColors.rose : null));
+    ..showSnackBar(SnackBar(
+      content: Text(text),
+      backgroundColor: error ? JorniaColors.rose : (warning ? JorniaColors.amber : null),
+      duration: warning ? const Duration(seconds: 8) : const Duration(seconds: 4),
+    ));
 }
 
 /// Muestra el resultado de una acción: `message` y, si llegan, `warning` e `info`
-/// (ya traducidos por el servidor).
+/// (ya traducidos por el servidor). Con aviso, se ve en ámbar y dura más.
 void showActionResult(BuildContext context, Map<String, dynamic> response) {
-  showSnack(context, [response['message'], response['warning'], response['info']].whereType<String>().join('\n'));
+  showSnack(
+    context,
+    [response['message'], response['warning'], response['info']].whereType<String>().join('\n'),
+    warning: response['warning'] is String,
+  );
 }
 
 /// Ejecuta una acción contra la API y muestra el mensaje del servidor.
