@@ -16,6 +16,14 @@ class _FixedAuth extends AuthController {
 
   @override
   AuthState build() => _state;
+
+  int logouts = 0;
+
+  @override
+  Future<void> logout() async {
+    logouts++;
+    state = const LoggedOut();
+  }
 }
 
 Me _me({String role = 'employee', Map<String, bool> permissions = const {}}) => Me.fromJson({
@@ -38,9 +46,9 @@ final _home = {
   'pending': {'leaves': 2, 'time_days': 0, 'material': 0},
 };
 
-Widget _app(Me me) => ProviderScope(
+Widget _app(Me me, {_FixedAuth? auth}) => ProviderScope(
       overrides: [
-        authControllerProvider.overrideWith(() => _FixedAuth(LoggedIn(me))),
+        authControllerProvider.overrideWith(() => auth ?? _FixedAuth(LoggedIn(me))),
         homeProvider.overrideWith((ref) async => _home),
       ],
       child: const MaterialApp(
@@ -69,6 +77,22 @@ void _tallScreen(WidgetTester tester) {
 }
 
 void main() {
+  testWidgets('cerrar sesión pide confirmación y cierra la sesión', (tester) async {
+    _tallScreen(tester);
+    final auth = _FixedAuth(LoggedIn(_me()));
+    await tester.pumpWidget(_app(_me(), auth: auth));
+    await tester.pumpAndSettle();
+
+    await _openMenu(tester);
+    await tester.tap(find.text('Cerrar sesión'));
+    await tester.pumpAndSettle();
+    expect(find.text('¿Cerrar la sesión en este móvil?'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Cerrar sesión'));
+    await tester.pumpAndSettle();
+    expect(auth.logouts, 1);
+  });
+
   testWidgets('un empleado ve sus secciones y no las de gestión', (tester) async {
     _tallScreen(tester);
     await tester.pumpWidget(_app(_me(permissions: {'inventory': true})));

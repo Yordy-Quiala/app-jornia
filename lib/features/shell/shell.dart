@@ -235,9 +235,11 @@ class AppDrawer extends ConsumerWidget {
             leading: const Icon(Icons.logout, color: JorniaColors.rose),
             title: Text(t.logout, style: const TextStyle(color: JorniaColors.rose, fontWeight: FontWeight.w600)),
             onTap: () async {
-              Navigator.pop(context);
+              // Se confirma con el menú aún abierto: si se cerrase antes, este context y ref
+              // dejarían de valer y el diálogo no llegaría a salir.
+              final auth = ref.read(authControllerProvider.notifier);
               final ok = await confirmDialog(context, message: t.logoutConfirm, confirmLabel: t.logout, destructive: true);
-              if (ok) await ref.read(authControllerProvider.notifier).logout();
+              if (ok) await auth.logout();
             },
           ),
           const SizedBox(height: 8),

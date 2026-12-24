@@ -11,12 +11,12 @@ documentos y aprobar solicitudes desde el móvil, contra la API `/api/v1` de la 
 
 ```bash
 flutter pub get
-flutter run                                                         # contra el servidor local
-flutter run --dart-define=API_URL=https://otn.jornia.space/api/v1   # contra producción
+flutter run                                  # contra producción (por defecto)
+flutter run --dart-define=API_URL=local      # contra el servidor local del Mac
 ```
 
-En VS Code: panel **Run and Debug**, con dos configuraciones: *Jornia · servidor local (Mac)* y
-*Jornia · producción*. El emulador o simulador se elige en la barra inferior (dispositivo).
+En VS Code: panel **Run and Debug**, con dos configuraciones: *Jornia · producción* (por defecto) y
+*Jornia · servidor local (Mac)*. El emulador o simulador se elige en la barra inferior (dispositivo).
 
 ### Servidor local
 
