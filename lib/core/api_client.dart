@@ -1,7 +1,17 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 
 import 'config.dart';
 import 'token_storage.dart';
+
+/// Un fichero descargado de la API.
+class DownloadedFile {
+  DownloadedFile(this.bytes, this.filename);
+
+  final List<int> bytes;
+  final String? filename;
+}
 
 /// Error de la API con el mensaje del servidor, ya traducido al idioma del
 /// usuario: se muestra tal cual.
@@ -64,6 +74,36 @@ class ApiClient {
   Future<Map<String, dynamic>> put(String path, [Object? data]) => _send(() => _dio.put(path, data: data));
 
   Future<Map<String, dynamic>> delete(String path) => _send(() => _dio.delete(path));
+
+  /// Descarga un fichero (documento, justificante). Devuelve los bytes y el
+  /// nombre que da el servidor en Content-Disposition.
+  Future<DownloadedFile> download(String path) async {
+    try {
+      final response = await _dio.get<List<int>>(path, options: Options(responseType: ResponseType.bytes));
+      return DownloadedFile(response.data ?? const [], filenameFromDisposition(response.headers.value('content-disposition')));
+    } on DioException catch (e) {
+      // El cuerpo de un error llega en bytes: se decodifica para leer el mensaje.
+      final body = e.response?.data;
+      if (body is List<int>) {
+        try {
+          e.response!.data = jsonDecode(utf8.decode(body));
+        } on FormatException {
+          e.response!.data = null;
+        }
+      }
+      final error = _toApiException(e);
+      if (error.endsSession) await onUnauthenticated?.call(error);
+      throw error;
+    }
+  }
+
+  /// Nombre del fichero de una cabecera Content-Disposition.
+  static String? filenameFromDisposition(String? disposition) {
+    if (disposition == null) return null;
+    final utf = RegExp(r"filename\*=UTF-8''([^;]+)", caseSensitive: false).firstMatch(disposition);
+    if (utf != null) return Uri.decodeComponent(utf.group(1)!);
+    return RegExp(r'filename="?([^";]+)"?', caseSensitive: false).firstMatch(disposition)?.group(1);
+  }
 
   Future<Map<String, dynamic>> _send(Future<Response<dynamic>> Function() request) async {
     try {

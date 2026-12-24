@@ -1,220 +1,210 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
-import '../../core/api_client.dart';
 import '../../core/providers.dart';
 import '../../core/theme.dart';
+import '../../core/ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
+import '../leaves/leave_form_screen.dart';
+import '../leaves/leaves_screen.dart';
+import '../shell/shell.dart';
+import '../time/clock_card.dart';
+import '../time/day_form_screen.dart';
 
 /// Inicio de la app (GET /home): estado del fichaje, horas y lo pendiente.
 final homeProvider = FutureProvider.autoDispose<Map<String, dynamic>>((ref) {
-  return ref.watch(apiClientProvider).get('/home');
+  return ref.watch(apiProvider).get('/home');
 });
 
-class HomeScreen extends ConsumerStatefulWidget {
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final home = ref.watch(homeProvider);
+    return AsyncBody(
+      value: home,
+      onRefresh: () => ref.refresh(homeProvider.future),
+      builder: (data) => _HomeContent(data: data),
+    );
+  }
 }
 
-class _HomeScreenState extends ConsumerState<HomeScreen> {
-  bool _busy = false;
+class _HomeContent extends ConsumerWidget {
+  const _HomeContent({required this.data});
 
-  /// Fichar: entrada / pausa / salida. El servidor pone la hora y el mensaje.
-  Future<void> _clock(String action, {bool confirm = false}) async {
-    final t = AppLocalizations.of(context);
-    if (confirm) {
-      final ok = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          content: Text(t.clockOutConfirm),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(context, false), child: Text(t.cancel)),
-            FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(t.clockOut)),
-          ],
-        ),
-      );
-      if (ok != true) return;
-    }
-
-    setState(() => _busy = true);
-    try {
-      final response = await ref.read(apiClientProvider).post('/time/$action');
-      _snack([response['message'], response['warning']].whereType<String>().join('\n'));
-    } on ApiException catch (e) {
-      _snack(e.message, error: true);
-    } finally {
-      ref.invalidate(homeProvider);
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  void _snack(String text, {bool error = false}) {
-    if (!mounted || text.isEmpty) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(text),
-      backgroundColor: error ? JorniaColors.rose : null,
-    ));
-  }
-
-  Future<void> _logout() async {
-    final t = AppLocalizations.of(context);
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        content: Text(t.logoutConfirm),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(t.cancel)),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(t.logout)),
-        ],
-      ),
-    );
-    if (ok == true) await ref.read(authControllerProvider.notifier).logout();
-  }
+  final Map<String, dynamic> data;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
     final auth = ref.watch(authControllerProvider);
     final me = auth is LoggedIn ? auth.me : null;
-    final home = ref.watch(homeProvider);
-
-    return Scaffold(
-      appBar: AppBar(
-        title: Row(children: [
-          Image.asset('assets/img/jornia-simbolo-512.png', width: 28, height: 28),
-          const SizedBox(width: 10),
-          Expanded(child: Text(me?.companyName ?? t.appName, overflow: TextOverflow.ellipsis)),
-        ]),
-        actions: [IconButton(tooltip: t.logout, icon: const Icon(Icons.logout), onPressed: _logout)],
-      ),
-      body: RefreshIndicator(
-        onRefresh: () => ref.refresh(homeProvider.future),
-        child: home.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, _) => ListView(padding: const EdgeInsets.all(24), children: [
-            Text('$error', textAlign: TextAlign.center),
-            const SizedBox(height: 12),
-            OutlinedButton(onPressed: () => ref.invalidate(homeProvider), child: Text(t.retry)),
-          ]),
-          data: (data) => _content(context, data, me?.name ?? ''),
-        ),
-      ),
-    );
-  }
-
-  Widget _content(BuildContext context, Map<String, dynamic> data, String name) {
-    final t = AppLocalizations.of(context);
     final mine = data['me'] as Map<String, dynamic>?;
     final pending = (data['pending'] as Map<String, dynamic>? ?? {});
+    final upcoming = (mine?['upcoming_leaves'] as List? ?? const []).cast<Map<String, dynamic>>();
+    final vacation = mine?['vacation'] as Map<String, dynamic>?;
+    final name = (me?.name ?? '').split(' ').first;
+
+    final pendingLeaves = pending['leaves'] as int? ?? 0;
+    final pendingDays = pending['time_days'] as int? ?? 0;
+    final pendingMaterial = pending['material'] as int? ?? 0;
 
     return ListView(
       padding: const EdgeInsets.all(16),
+      physics: const AlwaysScrollableScrollPhysics(),
       children: [
-        Text(t.hello(name.split(' ').first), style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+        Text(t.hello(name), style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+        Text(fmtDate(context, data['date'] as String?), style: const TextStyle(color: Colors.black54)),
         const SizedBox(height: 16),
         if (mine == null)
           Card(child: Padding(padding: const EdgeInsets.all(16), child: Text(t.noEmployeeRecord)))
         else ...[
-          _clockCard(context, mine),
+          ClockCard(clock: mine['clock'] as Map<String, dynamic>),
           const SizedBox(height: 12),
           Row(children: [
-            Expanded(child: _stat(context, t.today, _duration(context, mine['today_minutes'] as int? ?? 0))),
+            Expanded(child: StatTile(label: t.today, value: fmtDuration(context, mine['today_minutes'] as int?))),
             const SizedBox(width: 12),
-            Expanded(child: _stat(context, t.thisWeek, _duration(context, mine['week_minutes'] as int? ?? 0))),
+            Expanded(child: StatTile(label: t.thisWeek, value: fmtDuration(context, mine['week_minutes'] as int?))),
           ]),
-          if (mine['vacation'] is Map) ...[
+          if (vacation != null) ...[
             const SizedBox(height: 12),
-            _stat(context, t.vacation, t.vacationAvailable(_number((mine['vacation'] as Map)['available']))),
+            _VacationCard(vacation: vacation),
           ],
         ],
-        if ((pending.values.whereType<int>().fold<int>(0, (a, b) => a + b)) > 0) ...[
-          const SizedBox(height: 20),
-          Text(t.pendingTitle, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-          const SizedBox(height: 8),
-          if ((pending['leaves'] ?? 0) > 0) _pendingTile(Icons.event_available_outlined, t.pendingLeaves, pending['leaves'] as int),
-          if ((pending['time_days'] ?? 0) > 0) _pendingTile(Icons.schedule_outlined, t.pendingTimeDays, pending['time_days'] as int),
-          if ((pending['material'] ?? 0) > 0) _pendingTile(Icons.inventory_2_outlined, t.pendingMaterial, pending['material'] as int),
+        if (pendingLeaves + pendingDays + pendingMaterial > 0) ...[
+          SectionTitle(t.pendingTitle),
+          if (pendingLeaves > 0)
+            _PendingTile(icon: Icons.event_note_outlined, label: t.pendingLeaves, count: pendingLeaves, onTap: () => openSection(ref, Section.leaves, leavesTab: 'pendientes')),
+          if (pendingDays > 0)
+            _PendingTile(icon: Icons.fact_check_outlined, label: t.pendingTimeDays, count: pendingDays, onTap: () => openSection(ref, Section.timeApprovals)),
+          if (pendingMaterial > 0)
+            _PendingTile(icon: Icons.assignment_outlined, label: t.pendingMaterial, count: pendingMaterial, onTap: () => openSection(ref, Section.materialInbox)),
+        ],
+        SectionTitle(t.quickActions),
+        GridView.count(
+          crossAxisCount: 2,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          childAspectRatio: 2.4,
+          children: [
+            _QuickAction(
+              icon: Icons.add_circle_outline,
+              label: t.requestLeave,
+              onTap: () async {
+                final created = await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => const LeaveFormScreen()));
+                if (created == true) ref.invalidate(homeProvider);
+              },
+            ),
+            if (me?.canClock ?? false)
+              _QuickAction(
+                icon: Icons.edit_calendar_outlined,
+                label: t.registerDay,
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const DayFormScreen())),
+              ),
+            _QuickAction(icon: Icons.calendar_month_outlined, label: t.navCalendar, onTap: () => openSection(ref, Section.calendar)),
+            _QuickAction(icon: Icons.description_outlined, label: t.navDocuments, onTap: () => openSection(ref, Section.documents)),
+          ],
+        ),
+        if (upcoming.isNotEmpty) ...[
+          SectionTitle(t.upcomingLeaves, trailing: TextButton(onPressed: () => openSection(ref, Section.leaves), child: Text(t.seeAll))),
+          for (final leave in upcoming) LeaveTile(leave: leave, showEmployee: false, onChanged: () => ref.invalidate(homeProvider)),
         ],
       ],
     );
   }
+}
 
-  Widget _clockCard(BuildContext context, Map<String, dynamic> mine) {
+class _VacationCard extends StatelessWidget {
+  const _VacationCard({required this.vacation});
+
+  final Map<String, dynamic> vacation;
+
+  @override
+  Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final clock = mine['clock'] as Map<String, dynamic>;
-    final state = clock['state'] as String;
-    final since = _time(clock['since'] as String?);
-
-    final (label, color, icon) = switch (state) {
-      'working' => (t.clockWorking(since), JorniaColors.emerald, Icons.play_circle_outline),
-      'break' => (t.clockBreak(since), JorniaColors.amber, Icons.pause_circle_outline),
-      'done' => (t.clockDone(since), JorniaColors.indigo, Icons.check_circle_outline),
-      'stale' => (t.clockStale, JorniaColors.rose, Icons.warning_amber_outlined),
-      _ => (t.clockOff, Colors.blueGrey, Icons.radio_button_unchecked),
-    };
+    final total = (vacation['total'] as num?) ?? 0;
+    final used = (vacation['used'] as num?) ?? 0;
+    final pending = (vacation['pending'] as num?) ?? 0;
+    final color = parseColor(vacation['color'] as String?) ?? JorniaColors.indigo;
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        padding: const EdgeInsets.all(14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Icon(icon, color: color, size: 30),
-            const SizedBox(width: 12),
-            Expanded(child: Text(label, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600))),
+            Expanded(child: Text(t.vacation, style: const TextStyle(color: Colors.black54, fontSize: 13))),
+            Text(t.vacationAvailable(fmtNumber(context, vacation['available'])), style: const TextStyle(fontWeight: FontWeight.w700)),
           ]),
-          const SizedBox(height: 16),
-          if (clock['can_clock_in'] == true)
-            FilledButton.icon(
-              onPressed: _busy ? null : () => _clock('clock-in'),
-              icon: const Icon(Icons.login),
-              label: Text(state == 'break' ? t.resume : t.clockIn),
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(6),
+            child: LinearProgressIndicator(
+              value: total > 0 ? ((used + pending) / total).clamp(0, 1).toDouble() : 0,
+              minHeight: 8,
+              color: color,
+              backgroundColor: color.withValues(alpha: 0.15),
             ),
-          if (clock['can_pause'] == true) ...[
-            const SizedBox(height: 10),
-            OutlinedButton.icon(onPressed: _busy ? null : () => _clock('pause'), icon: const Icon(Icons.coffee_outlined), label: Text(t.pause)),
-          ],
-          if (clock['can_clock_out'] == true) ...[
-            const SizedBox(height: 10),
-            OutlinedButton.icon(
-              onPressed: _busy ? null : () => _clock('clock-out', confirm: true),
-              icon: const Icon(Icons.logout),
-              label: Text(t.clockOut),
-            ),
-          ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            t.vacationUsedOf(fmtNumber(context, used), fmtNumber(context, total), fmtNumber(context, pending)),
+            style: const TextStyle(color: Colors.black54, fontSize: 12),
+          ),
         ]),
       ),
     );
   }
+}
 
-  Widget _stat(BuildContext context, String label, String value) => Card(
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(label, style: const TextStyle(color: Colors.black54, fontSize: 13)),
-            const SizedBox(height: 4),
-            Text(value, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-          ]),
+class _PendingTile extends StatelessWidget {
+  const _PendingTile({required this.icon, required this.label, required this.count, required this.onTap});
+
+  final IconData icon;
+  final String label;
+  final int count;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Card(
+          child: ListTile(
+            onTap: onTap,
+            leading: Icon(icon, color: JorniaColors.indigo),
+            title: Text(label),
+            trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+              CircleAvatar(radius: 14, backgroundColor: JorniaColors.amber, child: Text('$count', style: const TextStyle(fontSize: 13, color: JorniaColors.slate))),
+              const Icon(Icons.chevron_right),
+            ]),
+          ),
         ),
       );
+}
 
-  Widget _pendingTile(IconData icon, String label, int count) => Card(
-        child: ListTile(
-          leading: Icon(icon, color: JorniaColors.indigo),
-          title: Text(label),
-          trailing: CircleAvatar(radius: 14, backgroundColor: JorniaColors.amber, child: Text('$count', style: const TextStyle(fontSize: 13, color: JorniaColors.slate))),
+class _QuickAction extends StatelessWidget {
+  const _QuickAction({required this.icon, required this.label, required this.onTap});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(children: [
+              Icon(icon, color: JorniaColors.indigo),
+              const SizedBox(width: 10),
+              Expanded(child: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600))),
+            ]),
+          ),
         ),
       );
-
-  String _time(String? iso) => iso == null ? '' : DateFormat.Hm().format(DateTime.parse(iso).toLocal());
-
-  String _duration(BuildContext context, int minutes) => AppLocalizations.of(context).hoursMinutes(minutes ~/ 60, minutes % 60);
-
-  String _number(Object? value) {
-    final n = value is num ? value : num.tryParse('$value') ?? 0;
-    return n == n.roundToDouble() ? '${n.toInt()}' : n.toStringAsFixed(1);
-  }
 }

@@ -94,5 +94,327 @@
     }
   },
   "appDisabledTitle": "Acceso desde la app no habilitado",
-  "appDisabled": "Tu empresa no tiene habilitado el acceso desde la app. Puedes seguir entrando desde la web; si necesitas usar la app, habla con tu empresa."
+  "appDisabled": "Tu empresa no tiene habilitado el acceso desde la app. Puedes seguir entrando desde la web; si necesitas usar la app, habla con tu empresa.",
+  "absencesThisMonth": "Ausencias del mes",
+  "absent": "Ausente",
+  "addSegment": "Añadir tramo",
+  "approve": "Aprobar",
+  "attachmentHelp": "PDF, JPG o PNG de hasta 5 MB",
+  "attachmentOptional": "Justificante (opcional)",
+  "available": "Disponibles",
+  "awaitingStock": "Esperando existencias",
+  "breaks": "Pausas",
+  "calendarCompany": "Calendario",
+  "calendarTeam": "Equipo",
+  "cancelLeave": "Cancelar solicitud",
+  "cancelLeaveConfirm": "¿Cancelar esta solicitud de ausencia?",
+  "cancelReasonLabel": "Motivo de cancelación",
+  "cancelRequest": "Cancelar solicitud",
+  "cancelRequestConfirm": "¿Cancelar esta solicitud de material?",
+  "cannotOpenFile": "No hay ninguna app en el móvil para abrir este archivo.",
+  "changePassword": "Cambiar contraseña",
+  "changePasswordHelp": "Al cambiarla se cierran tus demás sesiones, en la app y en la web.",
+  "choose": "Elegir",
+  "chooseDates": "Elige las fechas de la ausencia.",
+  "closeSession": "Cerrar sesión",
+  "confidential": "Confidencial",
+  "confirmPassword": "Repite la contraseña nueva",
+  "copied": "Copiado",
+  "copy": "Copiar",
+  "corrected": "Corregido por RRHH",
+  "currentPassword": "Contraseña actual",
+  "currentPasswordForEmail": "Para cambiar el correo hace falta tu contraseña actual.",
+  "dailyAverage": "Media diaria",
+  "date": "Fecha",
+  "dates": "Fechas",
+  "daysWorked": "Días trabajados",
+  "deductsBalance": "Descuenta del saldo",
+  "deliveredOn": "Entregada",
+  "department": "Departamento",
+  "downloading": "Descargando…",
+  "duration": "Duración",
+  "employee": "Empleado",
+  "employeeCode": "Código",
+  "employeeDataHelp": "Estos datos los gestiona RRHH desde la web.",
+  "emptyCatalog": "No hay material disponible para pedir.",
+  "endsHalfDay": "El último día es medio día",
+  "filterAll": "Todas",
+  "firstDayHalf": "El primer día, solo media jornada",
+  "halfDay": "Medio día",
+  "halfDayOnly": "Solo media jornada",
+  "history": "Historial",
+  "holiday": "Festivo",
+  "holidays": "Festivos",
+  "invalidEmail": "Escribe un correo válido.",
+  "jobTitle": "Puesto",
+  "language": "Idioma",
+  "lastDayHalf": "El último día, solo media jornada",
+  "leaveDetail": "Solicitud de ausencia",
+  "leaveType": "Tipo de ausencia",
+  "markDelivered": "Marcar como entregada",
+  "markDeliveredConfirm": "¿Marcar esta solicitud como entregada?",
+  "material": "Material",
+  "myDevices": "Mis dispositivos",
+  "myEquipment": "Equipos asignados",
+  "myRequests": "Mis solicitudes",
+  "name": "Nombre",
+  "navAccount": "Cuenta",
+  "navCalendar": "Calendario",
+  "navDocuments": "Documentos",
+  "navEmployees": "Empleados",
+  "navHome": "Inicio",
+  "navLeaves": "Ausencias",
+  "navManagement": "Gestión",
+  "navMaterial": "Mi material",
+  "navMaterialInbox": "Solicitudes de material",
+  "navProfile": "Mi perfil",
+  "navTeam": "Equipo hoy",
+  "navTime": "Fichaje",
+  "navTimeApprovals": "Fichajes por aprobar",
+  "newEndDate": "Nuevo último día",
+  "newPassword": "Contraseña nueva",
+  "noAbsencesThisMonth": "No hay ausencias este mes.",
+  "noDaysInMonth": "No hay fichajes en este mes.",
+  "noDocuments": "Todavía no tienes documentos.",
+  "noEntriesToday": "Hoy aún no has fichado.",
+  "noEquipment": "No tienes equipos asignados.",
+  "noLeaves": "No hay solicitudes.",
+  "noMaterialRequests": "No hay solicitudes de material.",
+  "noRecentDays": "Aún no hay días registrados.",
+  "noResults": "No hay resultados.",
+  "notes": "Notas",
+  "nothingToApprove": "No hay nada pendiente de aprobar.",
+  "now": "ahora",
+  "openRequests": "Ya solicitadas",
+  "outOfStock": "Sin stock",
+  "overtime": "Horas extra",
+  "passwordsDontMatch": "Las contraseñas no coinciden.",
+  "pending": "Pendientes",
+  "pendingApproval": "Pendiente de aprobar",
+  "personalData": "Datos personales",
+  "phone": "Teléfono",
+  "quantity": "Cantidad",
+  "quickActions": "Accesos rápidos",
+  "reason": "Motivo",
+  "reasonOptional": "Motivo (opcional)",
+  "recentDays": "Últimos días",
+  "registerDay": "Registrar día",
+  "registerDayHelp": "Registra un día completo que no fichaste a tiempo. Quedará pendiente de aprobar.",
+  "reject": "Rechazar",
+  "rejectDay": "Rechazar día",
+  "rejectReason": "Motivo del rechazo",
+  "remove": "Quitar",
+  "replaceAttachment": "Cambiar justificante",
+  "requestLeave": "Solicitar ausencia",
+  "requestMaterial": "Pedir material",
+  "requestedOn": "Solicitada",
+  "requiresApproval": "Requiere aprobación",
+  "reviewNote": "Nota de revisión",
+  "reviewNoteOptional": "Nota (opcional)",
+  "reviewedBy": "Revisada por",
+  "reviewedOn": "Revisada",
+  "saveChanges": "Guardar cambios",
+  "searchDocuments": "Buscar documentos",
+  "searchPeople": "Buscar personas",
+  "seeAll": "Ver todas",
+  "segmentBreak": "Descanso",
+  "segmentWork": "Trabajo",
+  "segments": "Tramos",
+  "send": "Enviar",
+  "severalDays": "Varios días",
+  "shorten": "Acortar ausencia",
+  "startsHalfDay": "El primer día es medio día",
+  "status": "Estado",
+  "statusApproved": "Aprobadas",
+  "statusCancelled": "Canceladas",
+  "statusPending": "Pendientes",
+  "statusRejected": "Rechazadas",
+  "teamAbsent": "Ausentes",
+  "teamDone": "Han terminado",
+  "teamNotClocked": "Sin fichar",
+  "teamWorking": "Trabajando",
+  "thisDevice": "Este dispositivo",
+  "thisMonth": "Este mes",
+  "timeRange": "Horario",
+  "todayEntries": "Registros de hoy",
+  "total": "Total",
+  "unitDays": "días",
+  "unitHours": "horas",
+  "until": "Hasta",
+  "upcomingLeaves": "Próximas ausencias",
+  "updatePassword": "Actualizar contraseña",
+  "uploadAttachment": "Subir justificante",
+  "used": "Usados",
+  "viewAttachment": "Ver justificante",
+  "viewTimeHistory": "Ver fichajes",
+  "voidRequest": "Anular",
+  "voidRequestConfirm": "¿Anular esta solicitud? Se devolverá el stock.",
+  "workdaysOnly": "Solo días laborables",
+  "worked": "Trabajado",
+  "availableBalance": "Disponible: {value} {unit}",
+  "@availableBalance": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "balancesOf": "Mis saldos {year}",
+  "@balancesOf": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "breakOf": "Pausa: {duration}",
+  "@breakOf": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "carriedOver": "Incluye {days} días traspasados de {year}",
+  "@carriedOver": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "closeSessionConfirm": "¿Cerrar la sesión en «{name}»?",
+  "@closeSessionConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "daysCount": "{count} d",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursCount": "{count} h",
+  "@hoursCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "expiredOn": "Caducó el {date}",
+  "@expiredOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "expiresOn": "Caduca el {date}",
+  "@expiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inStock": "{count} en stock",
+  "@inStock": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lastUsed": "Último uso: {when}",
+  "@lastUsed": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "minLength": "Escribe al menos {count} caracteres.",
+  "@minLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quantityShort": "Cantidad: {count}",
+  "@quantityShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "totalWorked": "Total: {duration}",
+  "@totalWorked": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "usedNoLimit": "{used} {unit} usados",
+  "@usedNoLimit": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "usedOfTotal": "{used} de {total} {unit}",
+  "@usedOfTotal": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "vacationUsedOf": "{used} de {total} días usados · {pending} pendientes de aprobar",
+  "@vacationUsedOf": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "pending": {
+        "type": "String"
+      }
+    }
+  },
+  "filterEveryone": "Todos",
+  "vacationBalanceOf": "Saldo de vacaciones {year}",
+  "@vacationBalanceOf": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  }
 }

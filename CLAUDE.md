@@ -30,7 +30,13 @@ especificación: `docs/api/README.md` y `docs/api/openapi.yaml`.
 
 ## Estado
 
-- Hecho: login, verificación en dos pasos, aviso de app no habilitada, inicio con fichaje
-  (entrada, pausa, vuelta, salida), horas de hoy y de la semana, vacaciones y pendientes.
-- Siguiente: ausencias, historial de fichajes, calendario, documentos, material y bandejas de
-  aprobación.
+- Hecho: login, verificación en dos pasos, aviso de app no habilitada y menú hamburguesa con lo
+  mismo que la web de empleados: inicio, fichaje (historial y registrar día), ausencias (saldos,
+  solicitar, cancelar, justificante), calendario (propio y de equipo), documentos, mi material y
+  mi perfil (datos, idioma, contraseña, dispositivos). Para responsables, RRHH y validadores:
+  equipo hoy, empleados, fichajes y ausencias por aprobar y solicitudes de material.
+- El menú sale de `permissions` de `GET /me` (`Section.visibleFor` en `lib/features/shell/`).
+- Las pantallas leen con `apiProvider`, que se recrea al cambiar de usuario (no mezclar datos de
+  cuentas). `apiClientProvider` es solo para `AuthController`.
+- iOS mínimo: 14.0 (lo exige `file_picker`).
+- Siguiente: notificaciones push (`PUT /me/push-token`) cuando el servidor las envíe.

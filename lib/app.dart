@@ -6,7 +6,7 @@ import 'core/theme.dart';
 import 'features/auth/auth_controller.dart';
 import 'features/auth/login_screen.dart';
 import 'features/auth/two_factor_screen.dart';
-import 'features/home/home_screen.dart';
+import 'features/shell/shell.dart';
 import 'l10n/app_localizations.dart';
 
 class JorniaApp extends ConsumerWidget {
@@ -21,13 +21,15 @@ class JorniaApp extends ConsumerWidget {
       AuthChecking() => const _Splash(),
       LoggedOut() => const LoginScreen(),
       TwoFactorPending() => const TwoFactorScreen(),
-      LoggedIn() => const HomeScreen(),
+      LoggedIn() => const MainShell(),
     };
 
     return MaterialApp(
       title: 'Jornia',
       debugShowCheckedModeBanner: false,
       theme: jorniaTheme(),
+      // Con sesión, la app usa el idioma del perfil (el mismo que la web y los mensajes del servidor).
+      locale: auth is LoggedIn && AppLocalizations.supportedLocales.any((l) => l.languageCode == auth.me.locale) ? Locale(auth.me.locale) : null,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,

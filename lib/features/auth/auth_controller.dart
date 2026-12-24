@@ -77,6 +77,16 @@ class AuthController extends Notifier<AuthState> {
     }
   }
 
+  /// Vuelve a leer /me (por ejemplo, después de editar el perfil o el idioma).
+  Future<void> refreshMe() async {
+    if (state is! LoggedIn) return;
+    try {
+      state = LoggedIn(Me.fromJson(await _api.get('/me')));
+    } on ApiException {
+      // Si la sesión ya no vale, sessionExpired cambia el estado; si no, se queda como estaba.
+    }
+  }
+
   /// Paso 1: correo y contraseña. Lanza [ApiException] si algo falla.
   Future<void> login(String email, String password) async {
     final response = await _api.post('/auth/login', {
